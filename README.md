@@ -4,6 +4,26 @@
 
 - Java 21, Spring Boot 3, JdbcTemplate, Spring Batch, PostgreSQL 16, JUnit 5, Prometheus, Grafana
 
+## 측정 결과
+
+회원 10만 명, 힙 512MB, 한 페이지 100명
+
+| 방식 | 인원 많은 연령대(40대) 첫 페이지 | 인원 많은 연령대(40대) 마지막 페이지 | 인원 적은 연령대(90대 이상) 마지막 페이지 | 동시 요청 5개일 때 앱 힙 최고 |
+|---|---|---|---|---|
+| pgcrypto | 0.107초 | 8.747초 | 9.992초 | 약 114MB |
+| memory | 0.315초 | 0.470초 | 0.277초 | 456MB |
+| offset | 0.008초 | 0.750초 | 0.765초 | 137MB |
+| keyset | 0.006초 | 0.391초 | 0.358초 | 151MB |
+| hmac | 0.007초 | 0.093초 | 0.012초 | 153MB |
+
+- 응답 시간은 하나씩 호출한 5회(pgcrypto 3회)의 중앙값
+- 힙은 40대 마지막 페이지를 동시에 5개씩, 방식마다 약 20초 호출한 1회 결과
+- 개인 노트북에서 측정해 환경에 따라 달라질 수 있음
+
+![회원 10만 명에서 다섯 방식을 차례로 호출한 Grafana 화면](docs/grafana-100000.png)
+
+왼쪽부터 memory, keyset, offset, hmac, pgcrypto 순서로 호출
+
 ## 1. Docker와 DB 켜기
 
 Java 21과 Docker가 필요합니다. Docker Desktop을 켠 뒤 실행합니다.
