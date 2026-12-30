@@ -1,0 +1,11 @@
+spring:
+  main:
+    web-application-type: none
+  datasource:
+    hikari:
+      maximum-pool-size: 1
+      connection-init-sql: set track_functions = 'all'; set plan_cache_mode = 'force_generic_plan'
+
+app:
+  seed:
+    count: 10000

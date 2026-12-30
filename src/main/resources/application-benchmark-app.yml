@@ -1,0 +1,10 @@
+spring:
+  main:
+    web-application-type: none
+  datasource:
+    hikari:
+      maximum-pool-size: 1
+
+app:
+  seed:
+    count: 10000

@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5434/encsearch
+    username: local
+    password: local
+    hikari:
+      connection-init-sql: set plan_cache_mode = 'force_custom_plan'
+  sql:
+    init:
+      mode: always
+  batch:
+    job:
+      enabled: false
+    jdbc:
+      initialize-schema: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: prometheus
+
+app:
+  crypto:
+    key: ${ENC_KEY}
+    hmac-key: ${HMAC_KEY}
